@@ -2,6 +2,8 @@ class User < ApplicationRecord
     # bcrypted passwored
     has_secure_password
 
+    has_many :posts, dependent: :destroy
+
     # validation
     # presence mean prevent null or empty string
     validates :username, presence: true, uniqueness: true
