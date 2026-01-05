@@ -53,4 +53,6 @@ group :development, :test do
   gem 'jwt'
 
   gem 'bcrypt'
+
+  gem 'active_model_serializers'
 end
