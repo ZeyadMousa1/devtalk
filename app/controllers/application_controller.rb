@@ -1,6 +1,9 @@
 class ApplicationController < ActionController::API
    before_action :authorize_request
 
+   def current_user
+     @current_user
+   end
    private
 
    def authorize_request

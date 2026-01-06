@@ -5,12 +5,13 @@ Rails.application.routes.draw do
       post "auth/register", to: "auth#register"
       post "auth/login", to: "auth#login"
 
-      # Posts
-      # resources :posts
 
-      # Comments
+
       resources :posts do
-        resources :comments, only: [ :index, :create ]
+        resources :comments, only: [ :index, :create ] do
+          post :like, to: "likes#toogle"
+        end
+        post :like, to: "likes#toggle"
       end
 
       resources :comments, only: [ :destroy ]

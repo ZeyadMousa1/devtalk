@@ -1,19 +1,19 @@
 class Api::V1::PostsController < ApplicationController
   def index
     posts = Post.includes(:user)
-    render json: posts, status: :ok
+    render json: posts, scope: current_user, status: :ok
   end
 
   def show
     post = Post.find(params[:id])
-    render json: post, status: :ok
+    render json: post, scope: current_user, status: :ok
   end
 
   def create
     post = @current_user.posts.new(post_params)
     # Post.new(post_params.merge(user_id: @current_user.id))
     if post.save
-      render json: post, status: :created
+      render json: post,  status: :created
     else
       render json: { errors: post.errors.full_message }, status: :unprocessable_entity
     end
